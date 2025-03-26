@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>josh z's personal site <3</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            height: 100vh;
+            background-color: #ffffff;
+            color: #333;
+            font-size: 1.2rem;
+            padding: 40px;
+            max-width: 800px; /* Ensures content doesn't go off-screen */
+            margin: auto; /* Centers the content */
+        }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 10px 0 0 0;
+        }
+        p {
+            margin: 5px 0 10px 0;
+        }
+        ul.list-container {
+            list-style: none; /* Remove default bullet points */
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        li {
+            margin: 10px 0;
+            position: relative; /* For absolute positioning of dashes */
+            padding-left: 25px; /* Indent text to accommodate dash */
+        }
+        li::before {
+            content: "-"; /* Dash as the bullet point */
+            position: absolute;
+            left: 0; /* Place dash at the beginning of the list item */
+            top: 0;
+            
+            font-size: 1.2rem; /* Adjust size of dash */
+            color: black; /* Set color of dash */
+        }
+
+        ul.list-container a {
+            text-decoration: none; /* Removes underline from links */
+            color: #333; /* Set the color of the link */
+        }
+
+        ul.list-container a:hover {
+            text-decoration: underline; /* Underline on hover */
+            color: #007bff; /* Change color on hover */
+        }
+    </style>
+</head>
+<body>
+    <h1>hi, i'm josh</h1>
+    <p>i build stupid things for fun</p>
+
+    <h1>things i've done:</h1>
+    <ul class="list-container">
+        <li>led FTC Team 22360 in 2024's Centerstage, mentored in 2025's Into the Deep</li>
+        <li>won a few small awards, including Inspire 2nd Place (2025), Control (2025), Winning Alliance (2024)</li>
+        <li>trained a machine learning model using TensorFlow Object Detection to recognize when a certain "prop" was in its view, prompting different actions based on its position</li>
+        <li>made a silly little python script using AudioTranscriber to transcribe audio + map audio to certain keyboard commands</li>
+    </ul>
+
+    <h1>things i'm doing RIGHT NOW!!!</h1>
+    <ul class="list-container">
+        <li>learning SQL (my mom uses this like daily (thanks mom))</li>
+        <li>building a live English-to-IPA transcriber (because i think linguistics is like . the coolest thing ever)</li>
+        <li>getting my master's! and eventually building a cool ass robot</li>
+    </ul>
+
+    <h1>hmu: </h1>
+    <ul class="list-container">
+        <li><a href="https://www.instagram.com/joshuaachoo" target="_blank">insta</a></li>
+        <li><a href="https://discord.com/users/joshuachoo" target="_blank">discord</a></li>
+        <li><a href="https://www.linkedin.com/in/joshua-sze" target="_blank">linkedin</a></li>
+    </ul>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            function typeEffect(element, text, speed, callback) {
+                let i = 0;
+                element.innerHTML = "";
+                function type() {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                        setTimeout(type, speed);
+                    } else if (callback) {
+                        callback();
+                    }
+                }
+                type();
+            }
+
+            function animateLists() {
+                const lists = document.querySelectorAll(".list-container");
+                let delay = 0;
+
+                lists.forEach(list => {
+                    const items = list.querySelectorAll("li");
+                    items.forEach((item, index) => {
+                        // Skip the links (a tags) from the animation
+                        const link = item.querySelector('a');
+                        if (link) {
+                            return; // Skip type effect for links
+                        }
+
+                        const text = item.innerHTML;
+                        item.innerHTML = "";
+                        setTimeout(() => {
+                            typeEffect(item, text, 20);
+                        }, delay);
+                        delay += text.length * 20 + 300; // Adjusts delay based on text length
+                    });
+                });
+            }
+
+            animateLists();
+        });
+    </script>
+</body>
+</html>
