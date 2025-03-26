@@ -117,9 +117,9 @@
                         const text = item.innerHTML;
                         item.innerHTML = "";
                         setTimeout(() => {
-                            typeEffect(item, text, 10);
+                            typeEffect(item, text, 20);
                         }, delay);
-                        delay += text.length * 20 + 300; // Adjusts delay based on text length
+                        delay += text.length * 20 + 200; // Adjusts delay based on text length
                     });
                 });
             }
