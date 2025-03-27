@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>projects - jz</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            max-width: 800px;
+            margin: auto;
+            padding: 40px;
+            background-color: #ffffff;
+            color: #333;
+        }
+        h1 {
+            font-size: 1.8rem;
+        }
+        nav {
+            margin-bottom: 20px;
+        }
+        nav a {
+            text-decoration: underline;
+            color: #1500ff;
+            margin-right: 15px;
+        }
+        nav a:hover {
+            color: #007bff;
+        }
+        #transcriptionResult {
+            font-style: italic;
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 1rem;
+            cursor: pointer;
+            background: #1500ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="projects.html">Projects</a>
+    </nav>
+
+    <h1>Projects</h1>
+    <ul>
+        <li>Live English-to-IPA Transcriber</li>
+        <li>FTC Machine Learning Vision Model</li>
+        <li>Python Audio Transcriber</li>
+    </ul>
+
+    <h2>Speech Transcriber</h2>
+    <button id="startTranscription">Start Transcribing</button>
+    <p id="transcriptionResult">Your speech will appear here...</p>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const button = document.getElementById("startTranscription");
+            const result = document.getElementById("transcriptionResult");
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("Your browser does not support speech recognition.");
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = "en-US";
+
+            recognition.onresult = (event) => {
+                let transcript = "";
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                result.textContent = transcript;
+            };
+
+            recognition.onerror = (event) => {
+                console.error("Speech recognition error:", event.error);
+            };
+
+            button.addEventListener("click", () => {
+                recognition.start();
+                button.textContent = "Listening...";
+            });
+        });
+    </script>
+</body>
+</html>
