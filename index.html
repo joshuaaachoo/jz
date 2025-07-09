@@ -108,29 +108,24 @@
                 }
                 type();
             }
-
             function animateLists() {
-                const lists = document.querySelectorAll(".list-container");
-                let delay = 0;
-
-                lists.forEach(list => {
-                    const items = list.querySelectorAll("li");
-                    items.forEach((item, index) => {
-                        // Skip the links (a tags) from the animation
-                        const link = item.querySelector('a');
-                        // if (link) {
-                        //     return; // Skip type effect for links
-                        // }
-
-                        const text = item.innerHTML;
-                        item.innerHTML = "";
-                        setTimeout(() => {
-                            typeEffect(item, text, 10);
-                        }, delay);
-                        delay += text.length * 10 + 100; // Adjusts delay based on text length
-                    });
+              const lists = document.querySelectorAll(".list-container"); // Skip socials
+              let delay = 0;
+            
+              lists.forEach(list => {
+                const items = list.querySelectorAll("li");
+            
+                items.forEach((item) => {
+                  const originalHTML = item.innerHTML;
+                  item.innerHTML = "";
+                  setTimeout(() => {
+                    typeEffect(item, originalHTML, 10);
+                  }, delay);
+                  delay += originalHTML.length * 10 + 100;
                 });
+              });
             }
+
 
             animateLists();
         });
