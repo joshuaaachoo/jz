@@ -16,8 +16,8 @@
             font-size: 1.2rem;
             color: #5C4033;
             padding: 40px;
-            max-width: 700px; /* Ensures content doesn't go off-screen */
-            margin: auto; /* Centers the content */
+            max-width: 700px;
+            margin: auto;
         }
         h1 {
             font-size: 1.8rem;
@@ -28,35 +28,35 @@
             margin: 5px 0 10px 0;
         }
         ul.list-container {
-            list-style: none; /* Remove default bullet points */
+            list-style: none;
             padding-left: 20px;
             margin: 10px 0;
         }
         li {
             margin: 10px 0;
-            position: relative; /* For absolute positioning of dashes */
-            padding-left: 25px; /* Indent text to accommodate dash */
+            position: relative;
+            padding-left: 25px;
         }
         li::before {
-            content: "-"; /* Dash as the bullet point */
+            content: "-";
             position: absolute;
-            left: 0; /* Place dash at the beginning of the list item */
+            left: 0;
             top: 0;
-            font-size: 1.2rem; /* Adjust size of dash */
-            color: black; /* Set color of dash */
+            font-size: 1.2rem;
+            color: black;
         }
         ul {
-            list-style: none; /* Remove default bullet points */
+            list-style: none;
             padding-left: 20px;
             margin: 10px 0;
         }
         ul a {
             text-decoration: underline;
-            color: #1500ff; /* Set the color of the link */
+            color: #1500ff;
         }
         ul a:hover {
-            text-decoration: underline; /* Underline on hover */
-            color: #007bff; /* Change color on hover */
+            text-decoration: underline;
+            color: #007bff;
         }
     </style>
 </head>
@@ -79,17 +79,9 @@
 
     <h1>things i'm doing RIGHT NOW!!!</h1>
     <ul class="list-container">
-        <li>
-            <span class="typewriter-text">building a game with my friendos that will feature 3d graphics, fast paced movement, hitscan and projective interactions with enemies, and deep lore (that i wrote alot of!)</span>
-        </li>
-        <li>
-            <span class="typewriter-text">rebuilding </span>
-            <a href="https://spyfall.adrianocola.com/" target="_blank" rel="noopener noreferrer">spyfall</a>
-            <span class="typewriter-text">, a game i played alot with my friends (basically upgrading the website) using Google Firebase, React, etc.</span>
-        </li>
-        <li>
-            <span class="typewriter-text">getting my bachelor's! and eventually building a cool ass robot</span>
-        </li>
+        <li>building a game with my friendos that will feature 3d graphics, fast paced movement, hitscan and projective interactions with enemies, and deep lore (that i wrote alot of!)</li>
+        <li>rebuilding spyfall, a game i played alot with my friends (basically upgrading the website) using Google Firebase, React, etc.</li>
+        <li>getting my bachelor's! and eventually building a cool ass robot</li>
     </ul>
 
     <h1>hmu: </h1>
@@ -103,10 +95,10 @@
         document.addEventListener("DOMContentLoaded", function () {
             function typeEffect(element, text, speed, callback) {
                 let i = 0;
-                element.textContent = "";
+                element.innerHTML = "";
                 function type() {
                     if (i < text.length) {
-                        element.textContent += text.charAt(i);
+                        element.innerHTML += text.charAt(i);
                         i++;
                         setTimeout(type, speed);
                     } else if (callback) {
@@ -124,28 +116,12 @@
                     const items = list.querySelectorAll("li");
 
                     items.forEach(item => {
-                        // Find all spans with class 'typewriter-text' inside li
-                        const spans = item.querySelectorAll(".typewriter-text");
-
-                        if (spans.length === 0) {
-                            // No spans: animate entire li text content
-                            const originalText = item.textContent;
-                            item.textContent = "";
-                            setTimeout(() => {
-                                typeEffect(item, originalText, 10);
-                            }, delay);
-                            delay += originalText.length * 10 + 100;
-                        } else {
-                            // Animate each span separately, sequentially
-                            spans.forEach(span => {
-                                const originalText = span.textContent;
-                                span.textContent = "";
-                                setTimeout(() => {
-                                    typeEffect(span, originalText, 10);
-                                }, delay);
-                                delay += originalText.length * 10 + 100;
-                            });
-                        }
+                        const originalHTML = item.innerHTML;
+                        item.innerHTML = "";
+                        setTimeout(() => {
+                            typeEffect(item, originalHTML, 10);
+                        }, delay);
+                        delay += originalHTML.length * 10 + 100;
                     });
                 });
             }
