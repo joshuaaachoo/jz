@@ -1,138 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>josh z's personal site</title>
-    <style>
-        body {
-            font-family: 'Courier New', Courier, monospace;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            align-items: flex-start;
-            height: 100vh;
-            background-color: #F9E4BC;
-            font-size: 1.2rem;
-            color: #5C4033;
-            padding: 40px;
-            max-width: 700px;
-            margin: auto;
-        }
-        h1 {
-            font-size: 1.8rem;
-            font-weight: bold;
-            margin: 10px 0 0 0;
-        }
-        p {
-            margin: 5px 0 10px 0;
-        }
-        ul.list-container {
-            list-style: none;
-            padding-left: 20px;
-            margin: 10px 0;
-        }
-        li {
-            margin: 10px 0;
-            position: relative;
-            padding-left: 25px;
-        }
-        li::before {
-            content: "-";
-            position: absolute;
-            left: 0;
-            top: 0;
-            font-size: 1.2rem;
-            color: black;
-        }
-        ul {
-            list-style: none;
-            padding-left: 20px;
-            margin: 10px 0;
-        }
-        ul a {
-            text-decoration: underline;
-            color: #1500ff;
-        }
-        ul a:hover {
-            text-decoration: underline;
-            color: #007bff;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joshua Sze · Data Science &amp; Mathematics, NYU</title>
+  <meta name="description" content="Joshua Sze studies Data Science and Mathematics at New York University. Machine learning on real API data, a live speech transcriber, and FTC robotics.">
+  <meta property="og:title" content="Joshua Sze · Data Science &amp; Mathematics, NYU">
+  <meta property="og:description" content="Machine learning on real API data, a live speech transcriber, and FTC robotics.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-    <nav>
-        <a href="index.html">home</a> |
-        <a href="projects.html">projects</a>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <h1>hi, i'm josh</h1>
-    <p>i build stupid things for fun</p>
+  <div class="sheet">
+    <header class="band">
+      <nav aria-label="Site">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="projects.html">Projects</a>
+      </nav>
 
-    <h1>things i've done:</h1>
-    <ul class="list-container">
-        <li>led FTC Team 22360 in 2024's Centerstage, mentored in 2025's Into the Deep</li>
-        <li>won a few small awards, including Inspire 2nd Place (2025), Design (2025), Winning Alliance (2024), Design, again (2023)</li>
-        <li>trained a machine learning model using TensorFlow Object Detection to recognize when a certain "prop" was in its view, prompting different actions based on its position</li>
-        <li>made a silly python script using Google Cloud Speech-to-Text to transcribe audio + map audio to certain keyboard commands</li>
-        <li>built spyfall, a full-stack real-time social deduction game using React, Vite, and Firebase</li>
+      <div class="title">
+        <h1>Joshua Sze<sup>1,2</sup></h1>
+        <p class="affil">Data Science and Mathematics, College of Arts and Science. Expected May 2028.</p>
+        <p class="affil-notes"><span><sup>1</sup>New York University, New York, NY</span><span><sup>2</sup>Stony Brook University, 2024–2025</span></p>
+      </div>
 
-    </ul>
+      <div class="actions">
+        <a class="btn primary" href="resume.pdf">Resume (PDF)
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" stroke-linecap="square"/></svg>
+        </a>
+        <a class="btn" href="mailto:joshsze623@gmail.com">Email
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11"/><path d="M2.5 5l7.5 6 7.5-6"/></svg>
+        </a>
+        <a class="btn" href="https://github.com/joshuaaachoo">GitHub
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </header>
 
-    <h1>things i'm doing RIGHT NOW!</h1>
-    <ul class="list-container">
-        <li>building a game with my friends that will feature 3d graphics, fast paced movement, hitscan and projective interactions with enemies, and deep lore (that i wrote alot of)</li>
-        <li>getting my bachelor's!</li>
-        <li>participating in riot games' Rift Rewind Hackathon! building an app that tracks winrate, positioning, ward positions, etc and creating a comprehensive coaching guide! i'm using TensorFlow, AWS Sagemaker, OpenCV, PIL, NumPy, Pandas to build and train a ML model for ward trackings (and when to get better at vision)</li>
-        <li>architected an automated Python ETL pipeline to extract and flatten JSON data from Riot Games’ API to process over 5,200 unique player boards across 660+ Challenger-level matches, and trained and tuned a Random Forest ML classifier on 4,200 training instances to achieve an unbiased 81% test accuracy in predicting Top 4 match placements on a set of 1,050 final boards
+    <main id="main" class="poster">
+      <div class="col left">
+        <section class="sec" id="s-abstract" aria-labelledby="abstract">
+          <h2 id="abstract">Abstract</h2>
+          <p class="lede">I study data science and mathematics at NYU and build machine learning systems on real data: pipelines that pull from live APIs, models evaluated against honest baselines, and tools that run in the browser.</p>
+          <p>Below: one result in full <a class="cite" href="#ref-1">[1]</a>, a demonstration you can run on this page, and three seasons of competitive robotics. I am looking for data science and machine learning internships.</p>
+        </section>
 
-</li>
-    </ul>
+        <section class="sec" id="s-education" aria-labelledby="education">
+          <h2 id="education">Education</h2>
+          <h3>New York University<sup>1</sup></h3>
+          <span class="meta">College of Arts and Science · Expected May 2028</span>
+          <p>Data Science and Mathematics. GPA 3.792.</p>
+          <p>Machine Learning, Information Visualization, Basic Algorithms, Real Analysis.</p>
+          <h3>Stony Brook University<sup>2</sup></h3>
+          <span class="meta">Aug. 2024 – May 2025</span>
+          <p>GPA 3.91. Dean’s List, 2025.</p>
+          <p>Data Structures, Algorithms, Discrete Mathematics, Linear Algebra, Calculus I–IV.</p>
+        </section>
 
-    <h1>hmu: </h1>
-    <ul>
-        <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=joshsze623@gmail.com" target="_blank" rel="noopener noreferrer">gmail</a></li>
-        <li><a href="https://discord.com/users/joshuachoo" target="_blank" rel="noopener noreferrer">discord</a></li>
-        <li><a href="https://www.linkedin.com/in/joshua-sze" target="_blank" rel="noopener noreferrer">linkedin</a></li>
-    </ul>
+        <section class="sec" id="s-experience" aria-labelledby="experience">
+          <h2 id="experience">Experience</h2>
+          <h3>IT Technician, NYU Bobst Library</h3>
+          <span class="meta">Bobst IT Services · Aug. 2025 – present</span>
+          <ul>
+            <li>Resolve more than 150 Tier 1 and Tier 2 hardware and software issues a week for faculty, staff, and students, within SLA targets.</li>
+            <li>Configure and maintain more than 50 departmental workstations a week.</li>
+          </ul>
+          <h3>Student Technologist Intern, Stony Brook University</h3>
+          <span class="meta">Division of Information Technology · Jan. – May 2025</span>
+          <ul>
+            <li>Troubleshot hardware, software, and setup issues for campus staff, tracking and resolving requests through a ticketing system.</li>
+          </ul>
+        </section>
+      </div>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            function typeEffect(element, text, speed, callback) {
-                let i = 0;
-                element.innerHTML = "";
-                function type() {
-                    if (i < text.length) {
-                        element.innerHTML += text.charAt(i);
-                        i++;
-                        setTimeout(type, speed);
-                    } else if (callback) {
-                        callback();
-                    }
-                }
-                type();
-            }
+      <div class="col mid">
+        <section class="sec" id="s-result" aria-labelledby="result">
+          <h2 id="result">Result: predicting Top 4 in Teamfight Tactics</h2>
+          <p>An automated Python ETL pipeline pulls match data from the Riot Games API and flattens it into one row per player board. A Random Forest classifier trained on those boards predicts whether a board finishes in the Top 4. Train and test sets are split by match, so no match contributes boards to both sides <a class="cite" href="#ref-1">[1]</a>.</p>
 
-            function animateLists() {
-                const lists = document.querySelectorAll(".list-container");
-                let delay = 0;
+          <figure>
+            <div class="bars" role="img" aria-label="Bar chart: the Random Forest model reaches 81 percent test accuracy; the baseline is 50 percent.">
+              <div class="bar-row">
+                <div class="bar-label">Random Forest<span>held-out test set</span></div>
+                <div class="bar-track"><div class="bar-fill" style="--v: 81%"><output>81%</output></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label">Baseline<span>Top 4 is half the lobby</span></div>
+                <div class="bar-track"><div class="bar-fill base" style="--v: 50%"><output>50%</output></div></div>
+              </div>
+              <div class="axis" aria-hidden="true"><span></span><div class="axis-ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div>
+            </div>
+            <figcaption><b>Fig. 1.</b> Top 4 prediction accuracy (%) on 1,050 held-out boards. Four of eight players finish Top 4 in every lobby, so guessing scores 50%.</figcaption>
+          </figure>
 
-                lists.forEach(list => {
-                    const items = list.querySelectorAll("li");
+          <figure>
+            <ol class="pipeline">
+              <li><strong>Riot API</strong>660+ Challenger-level matches</li>
+              <li><strong>ETL</strong>Nested match JSON flattened in Python and Pandas</li>
+              <li><strong>Boards</strong>5,200+ player boards, split by match</li>
+              <li><strong>Model</strong>Random Forest trained and tuned on 4,200 boards</li>
+              <li><strong>Item Delta</strong>Ranks Set 17 item builds by effect on placement</li>
+            </ol>
+            <figcaption><b>Fig. 2.</b> Pipeline. Item Delta is a metric I designed. It leaves out items picked on fewer than 15% of boards, where the sample is too small to trust.</figcaption>
+          </figure>
 
-                    items.forEach(item => {
-                        const originalHTML = item.innerHTML;
-                        item.innerHTML = "";
-                        setTimeout(() => {
-                            typeEffect(item, originalHTML, 10);
-                        }, delay);
-                        delay += originalHTML.length * 10 + 100;
-                    });
-                });
-            }
+          <table class="tbl">
+            <thead><tr><th scope="col">Dataset</th><th scope="col" class="num">Count</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Matches collected</th><td class="num">660+</td></tr>
+              <tr><th scope="row">Player boards</th><td class="num">5,200+</td></tr>
+              <tr><th scope="row">Training boards</th><td class="num">4,200</td></tr>
+              <tr><th scope="row">Held-out test boards</th><td class="num">1,050</td></tr>
+            </tbody>
+            <caption><b>Table 1.</b> Data behind Fig. 1. Python, Pandas, scikit-learn, REST APIs. Code and notebook: <a class="cite" href="#ref-1">[1]</a>.</caption>
+          </table>
 
-            animateLists();
-        });
-    </script>
+          <h3>Limitations</h3>
+          <p>Fig. 1 measures association, not cause. The Riot API records each player’s board at elimination, so players who last longer have had more rounds to earn gold, upgrade units, and finish items. A strong final board is partly a result of placing high, not only a reason for it. This survivorship bias inflates the 81%.</p>
+          <p>It also confounds Item Delta: finished items appear more often on boards that survived long enough to build them. A fairer test would predict placement from board states at a fixed stage of the game, before eliminations separate the lobby.</p>
+        </section>
+        <section class="sec" id="s-references" aria-labelledby="references">
+          <h2 id="references">References</h2>
+          <ol class="refs">
+            <li id="ref-1"><span>TFT Meta Analytics, code and notebook. <a href="https://github.com/joshuaaachoo/TFT-Meta-Analytics">github.com/joshuaaachoo/TFT-Meta-Analytics</a></span></li>
+            <li id="ref-2"><span>Lipsync snake, playable. <a href="https://joshuaaachoo.github.io/lipsyncSnake/">joshuaaachoo.github.io/lipsyncSnake</a></span></li>
+            <li id="ref-3"><span>Email. <a href="mailto:joshsze623@gmail.com">joshsze623@gmail.com</a></span></li>
+            <li id="ref-4"><span>LinkedIn. <a href="https://www.linkedin.com/in/joshua-sze">linkedin.com/in/joshua-sze</a></span></li>
+            <li id="ref-5"><span>GitHub. <a href="https://github.com/joshuaaachoo">github.com/joshuaaachoo</a></span></li>
+            <li id="ref-6"><span>Discord. joshuachoo</span></li>
+          </ol>
+        </section>
+      </div>
+
+      <div class="col right">
+        <section class="sec" id="s-demo" aria-labelledby="demo">
+          <h2 id="demo">Live demonstration</h2>
+          <p>A speech transcriber that runs in your browser. Press start and talk; the microphone is only requested when you press it.</p>
+          <figure>
+            <div class="demo" data-transcriber data-state="idle">
+              <div class="demo-bar">
+                <button class="demo-btn" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="label">Start transcribing</span></button>
+                <span class="demo-status" role="status" aria-live="polite">Ready.</span>
+              </div>
+              <div class="demo-out" aria-live="polite" aria-label="Transcript"><p class="placeholder">Your words will appear here as you speak.</p></div>
+              <div class="demo-foot"><span class="demo-count">0 words</span><button class="demo-clear" type="button" disabled>Clear</button></div>
+            </div>
+            <figcaption><b>Fig. 3.</b> Live transcription with the Web Speech API. The same idea drives lipsync snake, a snake game you steer with your voice <a class="cite" href="#ref-2">[2]</a>.</figcaption>
+          </figure>
+        </section>
+
+        <section class="sec" id="s-robotics" aria-labelledby="robotics">
+          <h2 id="robotics">Robotics: FTC Team 22360</h2>
+          <p>Captain for Powerplay (2023) and Centerstage (2024), leading a 10-student team across design, programming, odometry, and computer vision. Mentor for Into the Deep (2025), teaching 11 students CAD, robot design, and programming.</p>
+          <p>Trained a TensorFlow object detection model that finds the game prop and steers the robot’s autonomous routine by its position.</p>
+          <ul>
+            <li>Inspire Award, 2nd place, 2025</li>
+            <li>Design Award, 2025 and 2023</li>
+            <li>Winning Alliance, 2024; advanced to the NYC Championship</li>
+            <li>Control Award nomination, 3rd place, 2023</li>
+          </ul>
+          <p><a href="projects.html#ftc">Full robotics record</a></p>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>Joshua Sze · Queens, New York</span>
+      <span><a href="resume.pdf">Resume (PDF)</a> · <a href="projects.html">Projects</a></span>
+    </footer>
+  </div>
 </body>
 </html>
