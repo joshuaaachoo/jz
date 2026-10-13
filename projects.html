@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Joshua Sze</title>
+  <meta name="description" content="Projects by Joshua Sze: TFT Meta Analytics, a live speech transcriber, lipsync snake, and FTC Team 22360 robotics.">
+  <meta property="og:title" content="Projects · Joshua Sze">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="sheet">
+    <header class="band small">
+      <nav aria-label="Site">
+        <a href="index.html">Overview</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+      </nav>
+
+      <div class="title">
+        <h1>Supplementary material</h1>
+        <p class="affil">Projects by Joshua Sze, with methods, tools, and links to the work.</p>
+      </div>
+
+      <div class="actions">
+        <a class="btn primary" href="resume.pdf">Resume (PDF)
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" stroke-linecap="square"/></svg>
+        </a>
+        <a class="btn" href="mailto:joshsze623@gmail.com">Email
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11"/><path d="M2.5 5l7.5 6 7.5-6"/></svg>
+        </a>
+        <a class="btn" href="https://github.com/joshuaaachoo">GitHub
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="supp">
+      <article class="supp-item" id="tft" aria-labelledby="tft-h">
+        <div class="head">
+          <h2 id="tft-h">TFT Meta Analytics</h2>
+          <span class="supp-id">S1 · Data science</span>
+        </div>
+        <div class="body">
+          <p>Teamfight Tactics puts eight players in a lobby, and finishing in the Top 4 counts as a win. This project asks which boards get there, and which items actually help.</p>
+          <ul>
+            <li>Built an automated Python ETL pipeline on the Riot Games API that extracts nested match JSON and flattens it into one row per player board: more than 5,200 boards from 660+ Challenger-level matches.</li>
+            <li>Trained and tuned a Random Forest classifier on 4,200 boards to predict Top 4 placement. It reaches 81% accuracy on 1,050 held-out boards, against a 50% baseline.</li>
+            <li>Split train and test data by match, so boards from the same lobby never appear on both sides.</li>
+            <li>Designed “Item Delta”, a metric that ranks Set 17 item builds by their effect on placement. Items picked on fewer than 15% of boards are left out, because their estimates rest on too few games.</li>
+          </ul>
+          <h3>Limitations</h3>
+          <ul>
+            <li>Survivorship bias. Boards are recorded at elimination, so players who survive longer have more time to earn gold and finish their boards. Strong final boards partly reflect high placement rather than cause it, which inflates the 81%.</li>
+            <li>The same bias confounds Item Delta: finished items show up more on boards that lasted long enough to build them, so an item’s apparent effect on placement is overstated.</li>
+            <li>A fairer design would predict placement from board states at a fixed stage of the game, before eliminations separate the lobby.</li>
+          </ul>
+          <ul class="links">
+            <li><a href="https://github.com/joshuaaachoo/TFT-Meta-Analytics">Code and notebook on GitHub</a></li>
+            <li><a href="index.html#result">Results figure</a></li>
+          </ul>
+        </div>
+        <div class="side">
+          <table class="tbl">
+            <tbody>
+              <tr><th scope="row">Language</th><td>Python</td></tr>
+              <tr><th scope="row">Libraries</th><td>Pandas, NumPy, scikit-learn</td></tr>
+              <tr><th scope="row">Data</th><td>Riot Games API (REST)</td></tr>
+              <tr><th scope="row">Model</th><td>Random Forest</td></tr>
+              <tr><th scope="row">Test accuracy</th><td>81% (baseline 50%)</td></tr>
+            </tbody>
+            <caption><b>Table S1.</b> Methods summary.</caption>
+          </table>
+        </div>
+      </article>
+
+      <article class="supp-item" id="transcriber" aria-labelledby="tr-h">
+        <div class="head">
+          <h2 id="tr-h">Real-time speech transcriber</h2>
+          <span class="supp-id">S2 · Audio and automation</span>
+        </div>
+        <div class="body">
+          <p>A desktop tool that listens to the microphone and the computer’s own audio output at the same time, transcribes both live, and saves the transcript to a text file.</p>
+          <ul>
+            <li>Captures and transcribes audio with SpeechRecognition and PyAudio.</li>
+            <li>Watches the transcript for chosen words and presses mapped keys automatically when it hears them, using the keyboard library.</li>
+            <li>A browser version, built on the Web Speech API, runs on the overview page.</li>
+          </ul>
+          <ul class="links">
+            <li><a href="index.html#demo">Try the browser version</a></li>
+          </ul>
+        </div>
+        <div class="side">
+          <table class="tbl">
+            <tbody>
+              <tr><th scope="row">Language</th><td>Python</td></tr>
+              <tr><th scope="row">Libraries</th><td>SpeechRecognition, PyAudio, keyboard</td></tr>
+              <tr><th scope="row">Inputs</th><td>Microphone and system audio</td></tr>
+            </tbody>
+            <caption><b>Table S2.</b> Methods summary.</caption>
+          </table>
+        </div>
+      </article>
+
+      <article class="supp-item" id="snake" aria-labelledby="sn-h">
+        <div class="head">
+          <h2 id="sn-h">Lipsync snake</h2>
+          <span class="supp-id">S3 · Browser game</span>
+        </div>
+        <div class="body">
+          <p>Snake, played with your voice. It is built on the speech transcriber in S2 and runs in the browser with nothing to install.</p>
+          <ul class="links">
+            <li><a href="https://joshuaaachoo.github.io/lipsyncSnake/">Play lipsync snake</a></li>
+          </ul>
+        </div>
+        <div class="side">
+          <table class="tbl">
+            <tbody>
+              <tr><th scope="row">Runs in</th><td>Browser (GitHub Pages)</td></tr>
+              <tr><th scope="row">Input</th><td>Voice, via speech recognition</td></tr>
+            </tbody>
+            <caption><b>Table S3.</b> Summary.</caption>
+          </table>
+        </div>
+      </article>
+
+      <article class="supp-item" id="ftc" aria-labelledby="ftc-h">
+        <div class="head">
+          <h2 id="ftc-h">FTC Team 22360</h2>
+          <span class="supp-id">S4 · Robotics leadership</span>
+        </div>
+        <div class="body">
+          <p>FIRST Tech Challenge, Forest Hills, New York, from September 2022 to May 2025: two seasons as team captain, then one as mentor.</p>
+          <ul>
+            <li>Captained a 10-student team through Powerplay (2023) and Centerstage (2024), covering robot design, programming, odometry, and computer vision.</li>
+            <li>Trained a TensorFlow object detection model that recognizes the game prop and chooses the robot’s autonomous actions by where the prop sits.</li>
+            <li>Mentored 11 students for Into the Deep (2025), teaching CAD, robot design, computer vision, and programming.</li>
+          </ul>
+        </div>
+        <div class="side">
+          <table class="tbl">
+            <thead><tr><th scope="col">Season</th><th scope="col">Recognition</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2025</th><td>Inspire Award, 2nd place</td></tr>
+              <tr><th scope="row">2025</th><td>Design Award</td></tr>
+              <tr><th scope="row">2024</th><td>Winning Alliance</td></tr>
+              <tr><th scope="row">2024</th><td>Advanced to the NYC FTC Championship</td></tr>
+              <tr><th scope="row">2023</th><td>Design Award, NY-NYC Qualifier 6</td></tr>
+              <tr><th scope="row">2023</th><td>Control Award nomination, 3rd place</td></tr>
+            </tbody>
+            <caption><b>Table S4.</b> Awards and results by season.</caption>
+          </table>
+        </div>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <span>Joshua Sze · Queens, New York</span>
+      <span><a href="resume.pdf">Resume (PDF)</a> · <a href="index.html">Overview</a></span>
+    </footer>
+  </div>
+</body>
+</html>
